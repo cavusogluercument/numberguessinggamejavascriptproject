@@ -1,6 +1,10 @@
 name: Publish GuessLab release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
 permissions:
   contents: write
 jobs:
