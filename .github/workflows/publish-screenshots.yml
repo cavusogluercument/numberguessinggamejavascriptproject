@@ -1,0 +1,24 @@
+name: Publish permanent screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: npm install --no-save @playwright/test@1.51.1
+      - run: |
+          python3 -m http.server 8080 &
+          mkdir -p screenshots
+          npx playwright screenshot --viewport-size="1440,1000" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/desktop.png
+          npx playwright screenshot --viewport-size="390,844" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/mobile.png
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/
+          git diff --cached --quiet || git commit -m "docs: publish permanent application screenshots"
+          git push
