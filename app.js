@@ -1,92 +1,11 @@
-// Değişkenler
-let min = 1, 
-  max = 10,
-  kazananSayi = rastgeleKazananSayi(min, max),
-  tahminHakki = 3;
-
-// Elemanların değerlerini bir değişkene aktaralım
-const minSayi = document.querySelector(".min"), 
-  maxSayi = document.querySelector(".max"),
-  tahminInput = document.querySelector("#tahmin-input"),
-  tahminbtn = document.querySelector("#tahmin-btn"),
-  oyun = document.querySelector(".oyun"),
-  mesaj = document.querySelector(".mesaj");
-  
-
-  // min ve max sayilari değerleri belirleyelim
-  minSayi.textContent = min;
-  maxSayi.textContent = max;
-
-// Oyun bittiğinde yeniden başlatalım
-oyun.addEventListener("mousedown",function(e){
-   if(e.target.className === "tekrar-oyna"){
-    window.location.reload();
-   }
-})
-
-
-// Tahmine başlayalım
-
-tahminbtn.addEventListener("click",function () {
-
-    const tahminEdilenSayi = tahminInput.value; 
-
-    if (
-        tahminEdilenSayi === "" ||
-        tahminEdilenSayi < min || 
-        tahminEdilenSayi > max
-        ) {
-        mesajYazdir(
-         "Hata ! Boş alan bıraktın veya min - max sayı oranını geçtin...","red"
-        );
-    }else if(tahminEdilenSayi == kazananSayi)
-    {
-      oyunBitti(false,"Başarılı !! Doğru Tahmin...");
-    }
-    else {
-    tahminHakki -= 1;
-    if(tahminHakki == 0) {
-       //Oyun Bitti
-      oyunBitti(true,`Tahmin Hakkınız Kalmadı ... Kazanan Sayi : ${kazananSayi}`);
-     }else {
-        // Oyun Devam ediyor
-        mesajYazdir(`Tahmin Hakkınız ${tahminHakki} kaldı...`,
-        "red");
-     }
-    }
-});
-
-// Oyun Bitti Fonksiyonu
-
-function oyunBitti(kontrol,msj){
-
-
-    let color;
-
-    kontrol == true ? (color = "red") : (color = "green") ;
-
-    tahminInput.disabled = true;
-    tahminInput.style.borderColor = color;
-    mesajYazdir(msj, color);
-
-    // Buton olayını değiştirelim
-    tahminbtn.textContent = "Tekrar Oyna";
-    tahminbtn.className = "tekrar-oyna";
-}
-
-// Mesaj Yazdır Fonksiyonu
-
-function mesajYazdir(msj,color) {
-    // Renk değiştirelim
-    mesaj.style.color = color ;
-    // Mesaj parametresi
-    mesaj.textContent = msj;
-}
-
-
-// Rastgele Kazanan Sayi Üretme
-
-function rastgeleKazananSayi(min, max ){
-    return Math.floor(Math.random() * (max - min + 1) + min);
-    
-}
+'use strict';
+const levels={easy:[50,10],medium:[100,7],hard:[500,9],expert:[1000,10]};
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+let stats=read('guesslab.stats',{played:0,wins:0,best:{}}), target,max,limit,left,low,high,started,finished,seen;
+function render(){ $('remaining').textContent=left;$('best').textContent=stats.best[$('level').value]||0;$('bar').style.width=(left/limit*100)+'%';const p=$('bar').parentElement;p.setAttribute('aria-valuemax',limit);p.setAttribute('aria-valuenow',left);$('range').textContent='Possible range: '+low+'–'+high;$('stats').textContent='Games: '+stats.played+' · Wins: '+stats.wins;}
+function start(){[max,limit]=levels[$('level').value];target=1+Math.floor(Math.random()*max);left=limit;low=1;high=max;started=Date.now();finished=false;seen=new Set();$('history').replaceChildren();$('guess').value='';$('guess').min=1;$('guess').max=max;$('guess').disabled=false;$('submit').disabled=false;$('mystery').textContent='?';$('time').textContent='0s';$('message').textContent='Find the hidden number!';render();}
+function end(win){finished=true;stats.played++;if(win){stats.wins++;const score=left*100+100;const key=$('level').value;stats.best[key]=Math.max(stats.best[key]||0,score);$('message').textContent='You won! Score: '+score;}else{$('message').textContent='Out of attempts. The number was '+target+'.';}$('mystery').textContent=target;$('guess').disabled=true;$('submit').disabled=true;save('guesslab.stats',stats);}
+$('game').addEventListener('submit',event=>{event.preventDefault();if(finished)return;const raw=$('guess').value;const n=Number(raw);if(!raw||!Number.isInteger(n)||n<1||n>max){$('message').textContent='Enter a whole number between 1 and '+max+'.';return;}if(seen.has(n)||n<low||n>high){$('message').textContent='Choose a new number inside the possible range.';return;}seen.add(n);left--;const hint=n===target?'Correct':n<target?'Too low ↑':'Too high ↓';const li=document.createElement('li');li.textContent=n+' — '+hint;$('history').prepend(li);if(n===target)end(true);else if(left===0)end(false);else{if(n<target)low=n+1;else high=n-1;$('message').textContent=hint+'. Try again.';}$('guess').value='';render();if(!finished)$('guess').focus();});
+$('restart').addEventListener('click',start);$('level').addEventListener('change',start);$('theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;save('guesslab.theme',theme);});document.documentElement.dataset.theme=read('guesslab.theme','dark');setInterval(()=>{if(!finished)$('time').textContent=Math.floor((Date.now()-started)/1000)+'s';},250);start();
