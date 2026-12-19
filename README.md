@@ -13,6 +13,8 @@ A responsive number guessing game built with HTML, CSS and vanilla JavaScript.
 - English and Turkish interface with persistent language preference
 - Optional synthesized audio feedback, off by default
 - Win rate, current winning streak and best winning streak
+- Deterministic daily challenge (UTC), one attempt per browser storage per day
+- Four achievement badges based on wins, streak and games played
 - Four difficulty levels, adaptive hints and guess history
 - Attempt tracking, elapsed time and per-level high scores
 - Persistent game statistics and theme preferences via localStorage
@@ -52,3 +54,7 @@ Winning score = remaining attempts × 100 + 100. Invalid and repeated guesses do
 ## Author
 
 [Ercüment Çavuşoğlu](https://github.com/cavusogluercument)
+
+## Daily challenge and limitations
+
+The daily target is derived from the UTC date. Starting a daily challenge consumes the local daily attempt. Data is stored in the browser; clearing storage or using another browser resets local restrictions. There is no server, account system, or global leaderboard.
