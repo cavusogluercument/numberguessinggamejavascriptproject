@@ -58,3 +58,12 @@ Winning score = remaining attempts × 100 + 100. Invalid and repeated guesses do
 ## Daily challenge and limitations
 
 The daily target is derived from the UTC date. Starting a daily challenge consumes the local daily attempt. Data is stored in the browser; clearing storage or using another browser resets local restrictions. There is no server, account system, or global leaderboard.
+
+## Game modes
+
+- Classic: limited attempts by difficulty.
+- Time Attack: limited attempts plus a 60-second countdown.
+- Endless: unlimited attempts in a single round, with score based on guesses used.
+- Daily: a seeded classic challenge, without hints.
+
+Normal rounds include one optional parity hint (odd/even).
