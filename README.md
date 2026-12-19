@@ -99,3 +99,7 @@ Actual Chromium captures, stored permanently in this repository:
 ### Mobile
 
 ![GuessLab mobile](screenshots/mobile.png)
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright © 2026 Ercüment Çavuşoğlu.
