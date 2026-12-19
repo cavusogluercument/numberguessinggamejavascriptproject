@@ -1,6 +1,10 @@
 name: Publish permanent screenshots
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-screenshots.yml
 permissions:
   contents: write
 jobs:
@@ -13,6 +17,7 @@ jobs:
       - run: npm install --no-save @playwright/test@1.51.1
       - run: |
           python3 -m http.server 8080 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
           mkdir -p screenshots
           npx playwright screenshot --viewport-size="1440,1000" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/desktop.png
           npx playwright screenshot --viewport-size="390,844" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/mobile.png
