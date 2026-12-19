@@ -22,3 +22,13 @@ jobs:
           node-version: '22'
       - run: npm install --no-save @playwright/test@1.51.1
       - run: npx playwright test
+      - name: Capture desktop and mobile screenshots
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          mkdir -p screenshots
+          npx playwright screenshot --viewport-size="1440,1000" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/desktop.png
+          npx playwright screenshot --viewport-size="390,844" --wait-for-selector="#xp-status" http://127.0.0.1:8080 screenshots/mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guesslab-screenshots
+          path: screenshots/
