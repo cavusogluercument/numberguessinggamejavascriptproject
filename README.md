@@ -1,5 +1,9 @@
 # GuessLab — Number Challenge
 
+![GuessLab logo](assets/logo.svg)
+
+[![CI](https://github.com/cavusogluercument/numberguessinggamejavascriptproject/actions/workflows/ci.yml/badge.svg)](https://github.com/cavusogluercument/numberguessinggamejavascriptproject/actions/workflows/ci.yml)
+
 A responsive number guessing game built with HTML, CSS and vanilla JavaScript.
 
 [Play the game](https://cavusogluercument.github.io/numberguessinggamejavascriptproject/)
@@ -30,6 +34,13 @@ Clone the repository and open index.html in a browser, or run `python -m http.se
 - index.html — semantic interface
 - app.css — responsive styling and themes
 - app.js — game logic, rendering and persistence
+
+- engine.js — reusable game rules
+- tests/ — Node.js unit tests
+
+## Quality checks
+
+With Node.js 20 or newer, run `npm run check` and `npm test`. GitHub Actions runs both on pushes and pull requests.
 
 ## Scoring
 
