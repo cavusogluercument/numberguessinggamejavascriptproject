@@ -103,3 +103,7 @@ Actual Chromium captures, stored permanently in this repository:
 ## License
 
 Released under the [MIT License](LICENSE). Copyright © 2026 Ercüment Çavuşoğlu.
+
+## Lighthouse quality audit
+
+Measured locally on December 19, 2026: Performance **86/100**, Accessibility **96/100**, Best Practices **100/100**, SEO **100/100**. See [measured scores](docs/lighthouse-summary.json). Results may vary by device and deployment.
