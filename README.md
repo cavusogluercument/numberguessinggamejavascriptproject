@@ -67,3 +67,9 @@ The daily target is derived from the UTC date. Starting a daily challenge consum
 - Daily: a seeded classic challenge, without hints.
 
 Normal rounds include one optional parity hint (odd/even).
+
+## Player experience
+
+Local nickname and avatar, 100 XP per win and 25 per loss for recorded rounds, a new level every 500 XP, recent round history (30 entries), per-mode win charts, eight achievements, four accent colors, and native share or clipboard fallback. Reverse mode is not yet included in XP statistics. Profiles and results are local to the browser.
+
+Additional modes: Custom (configurable range and attempts), Reverse (binary search), Two Players (local secret number), and Survival (increasing range).
