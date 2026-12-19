@@ -73,3 +73,7 @@ Normal rounds include one optional parity hint (odd/even).
 Local nickname and avatar, 100 XP per win and 25 per loss for recorded rounds, a new level every 500 XP, recent round history (30 entries), per-mode win charts, eight achievements, four accent colors, and native share or clipboard fallback. Reverse mode is not yet included in XP statistics. Profiles and results are local to the browser.
 
 Additional modes: Custom (configurable range and attempts), Reverse (binary search), Two Players (local secret number), and Survival (increasing range).
+
+## Progressive Web App
+
+Serve over HTTPS (GitHub Pages) or localhost. Supported browsers may offer installation via the Install button or browser menu. The service worker caches the app shell after a successful online visit, enabling offline play. Installation and offline behavior depend on browser support and have not yet been verified across devices.
