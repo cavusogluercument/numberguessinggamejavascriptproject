@@ -10,6 +10,9 @@ A responsive number guessing game built with HTML, CSS and vanilla JavaScript.
 
 ## Features
 
+- English and Turkish interface with persistent language preference
+- Optional synthesized audio feedback, off by default
+- Win rate, current winning streak and best winning streak
 - Four difficulty levels, adaptive hints and guess history
 - Attempt tracking, elapsed time and per-level high scores
 - Persistent game statistics and theme preferences via localStorage
