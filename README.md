@@ -70,7 +70,7 @@ Normal rounds include one optional parity hint (odd/even).
 
 ## Player experience
 
-Local nickname and avatar, 100 XP per win and 25 per loss for recorded rounds, a new level every 500 XP, recent round history (30 entries), per-mode win charts, eight achievements, four accent colors, and native share or clipboard fallback. Reverse mode is not yet included in XP statistics. Profiles and results are local to the browser.
+Local nickname and avatar, 100 XP per win and 25 per loss for recorded rounds, a new level every 500 XP, recent round history (30 entries), per-mode win charts, eight achievements, four accent colors, and native share or clipboard fallback. Successful reverse rounds also award XP. Profiles and results are local to the browser.
 
 Additional modes: Custom (configurable range and attempts), Reverse (binary search), Two Players (local secret number), and Survival (increasing range).
 
@@ -81,3 +81,9 @@ Serve over HTTPS (GitHub Pages) or localhost. Supported browsers may offer insta
 ## Quality assurance
 
 Run `npm run check` and `npm test` for syntax and engine tests. For browser smoke tests, install `@playwright/test@1.51.1` with `npm install --no-save @playwright/test@1.51.1`, then run `npx playwright install chromium` and `npx playwright test` (Python 3 required for the local server). GitHub Actions runs both suites automatically.
+
+## Verified checks
+
+[![GuessLab CI](https://github.com/cavusogluercument/numberguessinggamejavascriptproject/actions/workflows/ci.yml/badge.svg)](https://github.com/cavusogluercument/numberguessinggamejavascriptproject/actions/workflows/ci.yml)
+
+CI run [#48](https://github.com/cavusogluercument/numberguessinggamejavascriptproject/actions/runs/50520370937) passed syntax, engine unit tests and Chromium smoke tests. This does not certify every game mode or device.
