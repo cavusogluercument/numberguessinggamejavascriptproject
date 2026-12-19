@@ -77,3 +77,7 @@ Additional modes: Custom (configurable range and attempts), Reverse (binary sear
 ## Progressive Web App
 
 Serve over HTTPS (GitHub Pages) or localhost. Supported browsers may offer installation via the Install button or browser menu. The service worker caches the app shell after a successful online visit, enabling offline play. Installation and offline behavior depend on browser support and have not yet been verified across devices.
+
+## Quality assurance
+
+Run `npm run check` and `npm test` for syntax and engine tests. For browser smoke tests, install `@playwright/test@1.51.1` with `npm install --no-save @playwright/test@1.51.1`, then run `npx playwright install chromium` and `npx playwright test` (Python 3 required for the local server). GitHub Actions runs both suites automatically.
