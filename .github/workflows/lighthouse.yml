@@ -9,7 +9,7 @@ on:
       - app.css
       - app.js
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -29,3 +29,15 @@ jobs:
         with:
           name: lighthouse-report
           path: reports/
+      - name: Save permanent audit summary
+        run: |
+          mkdir -p docs
+          node -e 'const fs=require("fs");const p=fs.readdirSync("reports").find(x=>x.endsWith(".json"));const r=JSON.parse(fs.readFileSync("reports/"+p));fs.writeFileSync("docs/lighthouse-summary.json",JSON.stringify({fetchTime:r.fetchTime,categories:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]))},null,2)+"\n")'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/lighthouse-summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: save Lighthouse audit summary"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
