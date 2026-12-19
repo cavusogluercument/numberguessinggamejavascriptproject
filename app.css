@@ -6,3 +6,5 @@
 #custom-settings[hidden]{display:none}#custom-settings{display:grid;gap:8px;margin:12px 0}#celebration{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}#celebration i{position:absolute;top:-16px;width:9px;height:14px;animation:confetti-fall 1.6s ease-in forwards}@keyframes confetti-fall{to{transform:translateY(105vh) rotate(620deg);opacity:0}}@media(prefers-reduced-motion:reduce){#celebration{display:none}}
 
 #special-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}#special-controls input{max-width:100%}
+
+#profile progress{width:100%;accent-color:#58b58a}#profile input,#profile select{margin-bottom:8px}#round-history{overflow-wrap:anywhere}#share-status{overflow-wrap:anywhere}
